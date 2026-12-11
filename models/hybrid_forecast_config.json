@@ -1,0 +1,20 @@
+{
+  "model_type": "Hybrid Random Forest + Lag-1",
+  "feature_columns": [
+    "lag_1",
+    "lag_2",
+    "lag_4",
+    "lag_8",
+    "rolling_mean_4",
+    "rolling_mean_8",
+    "rolling_std_4",
+    "week_of_year",
+    "month",
+    "quarter",
+    "product_code"
+  ],
+  "hybrid_rule": "Use lag_1 when lag_1 <= 0; otherwise use Random Forest",
+  "training_rows": 68799,
+  "training_end_week": "2026-04-26",
+  "forecast_horizon": "One week"
+}
