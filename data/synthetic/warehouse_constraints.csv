@@ -1,0 +1,2 @@
+Scenario,Replenishment_Budget,Maximum_Additional_Units,Maximum_Product_Lines,Planning_Horizon_Days,Synthetic_Data
+BASE_CASE,50000.0,1000,100,14,True
