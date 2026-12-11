@@ -349,3 +349,5 @@ pip install -r requirements.txt
 ### Step 3: Configure project files
 
 Download the original sales and inventory datasets from the Google Drive link provided in the
+<img width="892" height="597" alt="image" src="https://github.com/user-attachments/assets/be2d22da-2c0f-424a-a2dd-bf0f606f546a" />
+
