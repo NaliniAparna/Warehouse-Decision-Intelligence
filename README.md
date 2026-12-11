@@ -1,75 +1,164 @@
-# 🏭 Warehouse Decision Intelligence System
+# Warehouse Decision Intelligence (WDI) Framework
 
-### AI-Powered Warehouse Management using Machine Learning, Generative AI, RAG and Agentic AI
+### An AI-Powered, Data-Aware and Human-in-the-Loop Framework for Intelligent Warehouse Planning
 
 ## 1. Project Overview
 
-The **Warehouse Decision Intelligence System (WDIS)** is an AI-powered decision-support solution designed to improve warehouse planning, inventory management and replenishment decisions.
+Modern retail warehouses operate under persistent tension between stockout risk, excess holding costs, intermittent product demand and imperfect inventory records. Existing analytical solutions frequently treat demand forecasting, inventory risk assessment and replenishment planning as disconnected tasks, or rely on opaque models that cannot be adequately examined by human planners.
 
-The project integrates Machine Learning (ML), Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), and Agentic AI to create an intelligent workflow for warehouse operations.
+This capstone project designs, implements and evaluates a modular, data-aware **Warehouse Decision Intelligence (WDI) framework** that integrates Machine Learning, optimization, Retrieval-Augmented Generation (RAG) and Agentic AI with Human-in-the-Loop decision-making.
 
-The system analyzes historical sales and inventory data, forecasts product demand, identifies inventory risks, generates replenishment recommendations, and retrieves relevant warehouse Standard Operating Procedures (SOPs).
+The proposed framework connects historical sales and inventory analysis, weekly demand forecasting, inventory risk classification, constrained replenishment optimization and warehouse Standard Operating Procedure (SOP) retrieval within a coordinated decision-support workflow.
 
-An interactive Streamlit dashboard brings these capabilities together, allowing users to monitor warehouse performance, explore recommendations, retrieve SOP information and review AI-generated decisions.
+Unlike a fully automated warehouse ordering system, the proposed framework retains human planners as an essential part of the decision-making process. AI-generated forecasts, risk classifications and replenishment recommendations are presented for human examination, validation and approval before any operational action.
 
-## 2. Project Objectives
+The framework aims to improve the consistency, transparency, traceability and usability of warehouse planning decisions while accounting for data limitations and uncertainty.
 
-- Analyze historical retail sales and inventory data.
-- Forecast weekly product demand using Machine Learning.
-- Identify critical, high-risk and low-stock inventory conditions.
-- Optimize replenishment quantities subject to budget and supply constraints.
-- Implement a RAG-based warehouse SOP knowledge assistant.
-- Use Agentic AI and LangGraph to coordinate multiple decision-support tasks.
-- Develop an interactive dashboard for warehouse monitoring and human review.
+## 2. Problem Statement
 
-## 3. System Architecture and Workflow
+Warehouse planning involves several interconnected challenges:
 
-The system follows an integrated workflow consisting of the following components:
+- Stockouts caused by insufficient inventory availability.
+- Excess inventory leading to increased holding costs.
+- Intermittent and irregular product demand.
+- Incomplete, inconsistent or imperfect inventory records.
+- Difficulty connecting forecasting results with replenishment decisions.
+- Limited transparency and explainability in automated recommendations.
+- Dependence on human planners to validate operational decisions.
 
-**1. Data Ingestion and Preprocessing**
-- Load sales and inventory datasets.
-- Perform data cleaning, validation and transformation.
+The proposed WDI framework addresses these challenges by integrating predictive analytics, optimization, document intelligence and human oversight into a unified decision-support architecture.
+
+## 3. Project Objectives
+
+- Analyze historical sales and inventory data to understand warehouse operations.
+- Develop weekly product-level demand forecasting models.
+- Identify inventory risks using forecast demand and available stock information.
+- Generate constrained replenishment recommendations using mathematical optimization.
+- Retrieve relevant warehouse SOP information using Retrieval-Augmented Generation.
+- Coordinate analytical tasks through Agentic AI and LangGraph.
+- Incorporate Human-in-the-Loop validation into replenishment decision-making.
+- Provide transparent and interpretable outputs through an interactive dashboard.
+
+## 4. Proposed WDI Framework and Architecture
+
+The framework consists of seven interconnected components.
+
+### 4.1 Data Ingestion and Preprocessing
+
+- Load historical retail sales and inventory datasets.
+- Perform data validation, cleaning and preprocessing.
+- Examine missing values, duplicate records and inventory date intervals.
 - Construct weekly product-level demand records.
-- Generate model-ready features.
+- Generate model-ready forecasting features.
 
-**2. Demand Forecasting – Machine Learning**
-- Develop a baseline demand forecasting model.
-- Train and evaluate Random Forest, LightGBM and XGBoost models.
-- Experiment with a Hybrid Random Forest and Lag-1 forecasting approach.
-- Evaluate performance using MAE, RMSE, R² and WAPE.
-- Generate weekly product demand forecasts.
+**Purpose:** Establish a consistent analytical foundation while identifying data-quality limitations.
 
-**3. Inventory Risk Assessment**
-- Analyze stock availability and forecast demand.
-- Calculate inventory coverage and estimated shortages.
-- Classify inventory records according to risk levels.
-- Identify products requiring replenishment attention.
+### 4.2 Demand Forecasting – Machine Learning
 
-**4. Replenishment Optimization**
-- Use Google OR-Tools to formulate a constrained replenishment optimization problem.
-- Consider budget, capacity and order-line constraints.
-- Generate recommended replenishment quantities.
-- Evaluate optimization results.
+The forecasting component develops weekly product-level demand predictions.
 
-**5. RAG-Based Warehouse SOP Assistant**
-- Process 10 warehouse SOP documents.
-- Split documents into smaller text chunks.
-- Generate embeddings using Sentence Transformers.
-- Store and retrieve document embeddings using ChromaDB.
-- Retrieve relevant SOP passages based on user questions.
+Models evaluated include:
 
-**6. Agentic AI using LangGraph**
-- Coordinate warehouse decision-support tasks through a sequential agent workflow.
-- Integrate forecasting, inventory analysis, optimization and SOP retrieval.
-- Generate a consolidated decision summary.
+- Lag-1 Baseline
+- Random Forest
+- LightGBM
+- XGBoost
+- Hybrid Random Forest + Lag-1
 
-**7. Streamlit Dashboard and Human Review**
-- Present warehouse KPIs and forecasting results.
-- Visualize inventory risk and replenishment recommendations.
-- Provide an interactive SOP assistant.
-- Support human review and simulated approval of recommendations.
+Performance is evaluated using:
 
-## 4. Technology Stack and Tools Used
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- Coefficient of Determination (R²)
+- Weighted Absolute Percentage Error (WAPE)
+
+**Purpose:** Generate demand estimates that can support inventory planning and replenishment decisions.
+
+### 4.3 Inventory Risk Assessment
+
+The inventory risk component combines available inventory information with forecast demand.
+
+It examines:
+
+- Net stock availability.
+- Forecast demand.
+- Inventory coverage.
+- Lead-time information.
+- Estimated shortage quantities.
+- Data-quality exceptions.
+
+Products are classified into risk categories, including Critical, High, Medium, Low and other exception categories where applicable.
+
+**Purpose:** Identify products requiring attention and distinguish inventory risks from data-quality issues.
+
+### 4.4 Replenishment Optimization
+
+Google OR-Tools is used to formulate a constrained replenishment optimization problem.
+
+The optimization considers:
+
+- Recommended order quantities.
+- Available budget.
+- Supply or capacity constraints.
+- Maximum order-line constraints.
+- Estimated replenishment costs.
+
+The solver generates replenishment recommendations that satisfy the encoded mathematical constraints.
+
+**Purpose:** Support more structured replenishment planning rather than relying exclusively on manual quantity selection.
+
+### 4.5 RAG-Based Warehouse SOP Assistant
+
+A document retrieval component provides access to relevant warehouse operating procedures.
+
+Implementation includes:
+
+- Ten synthetic warehouse SOP documents.
+- Document preprocessing and text chunking.
+- Sentence Transformers for embedding generation.
+- ChromaDB for vector storage.
+- Semantic similarity-based retrieval.
+- Retrieval of relevant SOP passages in response to user questions.
+
+**Purpose:** Provide warehouse planners with supporting procedural information when reviewing inventory and replenishment decisions.
+
+### 4.6 Agentic AI Orchestration using LangGraph
+
+LangGraph coordinates the analytical workflow through sequential decision-support agents:
+
+1. Forecast Agent
+2. Inventory Agent
+3. Optimization Agent
+4. SOP Agent
+5. Decision Summary Agent
+
+The workflow combines outputs from forecasting, inventory assessment, optimization and SOP retrieval into a consolidated decision-support summary.
+
+**Purpose:** Connect individual analytical components into a coordinated warehouse decision workflow.
+
+### 4.7 Human-in-the-Loop Decision and Approval
+
+Human oversight is a central component of the proposed WDI framework.
+
+The system does not treat AI-generated recommendations as automatically executable decisions.
+
+Instead, warehouse planners can:
+
+- Examine demand forecasts.
+- Review inventory risk classifications.
+- Inspect recommended replenishment quantities.
+- Examine estimated replenishment costs.
+- Consult relevant SOP passages.
+- Approve, reject or retain recommendations as pending.
+- Record review comments explaining their decisions.
+
+The Streamlit dashboard demonstrates this process through a Human Review and Approval interface.
+
+**Purpose:** Retain human accountability, support validation of AI recommendations and reduce dependence on unverified automated decisions.
+
+The current implementation stores approval records within the active Streamlit session and does not maintain a permanent audit database.
+
+## 5. Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -79,21 +168,18 @@ The system follows an integrated workflow consisting of the following components
 | Machine Learning | Scikit-learn, Random Forest, LightGBM, XGBoost |
 | Forecast Evaluation | MAE, RMSE, R², WAPE |
 | Optimization | Google OR-Tools |
-| Generative AI | LLM-based application concepts |
 | Embedding Model | Sentence Transformers |
 | Vector Database | ChromaDB |
-| Retrieval-Augmented Generation | RAG |
+| Retrieval Architecture | Retrieval-Augmented Generation (RAG) |
 | Agentic AI | LangGraph |
 | Dashboard | Streamlit |
-| Model Storage | Joblib |
+| Model Serialization | Joblib |
 | Development Environment | Google Colab |
 | Version Control | Git and GitHub |
 
-## 5. Dataset Description
+## 6. Dataset Description and Source
 
-The project uses two real-world retail datasets obtained from the Mendeley Data repository.
-
-Due to their large file sizes, the original datasets are maintained in Google Drive rather than being directly uploaded to GitHub.
+The project uses two real-world retail datasets obtained from the Mendeley Data repository. Due to their large file sizes, the original CSV files are maintained separately in Google Drive.
 
 ### Dataset A – Sales
 
@@ -101,7 +187,7 @@ Due to their large file sizes, the original datasets are maintained in Google Dr
 - **Size:** Approximately 37.3 MB
 - **Records:** 125,751 rows and 17 columns
 - **Date range:** 1 June 2025 – 24 April 2026
-- **Description:** Product, store and supplier identifiers, sales type, returns, quantity sold, sales amount, cost of goods sold (COGS), and transaction count.
+- **Description:** Contains product, store and supplier identifiers, sales type, returns, quantity sold, sales amount, cost of goods sold (COGS), and transaction count.
 
 ### Dataset B – Inventory
 
@@ -109,7 +195,7 @@ Due to their large file sizes, the original datasets are maintained in Google Dr
 - **Size:** Approximately 95.4 MB
 - **Records:** 284,755 rows and 18 columns
 - **Date range:** 1 June 2025 onward, including open-ended sentinel dates
-- **Description:** Product, store and supplier identifiers, inventory start and end dates, stock status, quantity on hand, and stock value/cost fields.
+- **Description:** Contains product, store and supplier identifiers, inventory start and end dates, stock status, quantity on hand, and stock value/cost fields.
 
 ### Dataset Access
 
@@ -122,9 +208,9 @@ Due to their large file sizes, the original datasets are maintained in Google Dr
 
 **Inventory Coverage:** An inventory record is considered to cover a sale when the sale date falls within its recorded inventory interval. This represents date-level alignment and does not establish proof of stock availability at the exact transaction time.
 
-## 6. Model Performance and Results
+## 7. Experimental Results
 
-The project evaluates multiple Machine Learning approaches for weekly demand forecasting.
+### 7.1 Demand Forecasting Performance
 
 | Model | MAE | RMSE | R² | WAPE |
 |---|---:|---:|---:|---:|
@@ -134,59 +220,68 @@ The project evaluates multiple Machine Learning approaches for weekly demand for
 | XGBoost | 1.0058 | 1.6770 | 0.4878 | 109.73% |
 | Hybrid RF + Lag-1 | 0.8169 | 1.6252 | 0.5190 | 89.12% |
 
-The Hybrid Random Forest and Lag-1 experiment achieved the lowest MAE and WAPE among the evaluated approaches. Forecast performance remains limited and the predictions should be interpreted as planning estimates.
+The Hybrid RF + Lag-1 experiment achieved the lowest MAE and WAPE among the evaluated approaches. However, the forecasting results indicate that predictive performance remains limited, and forecasts should be interpreted as planning estimates rather than guaranteed demand.
 
-### Replenishment Optimization
+### 7.2 Replenishment Optimization
 
-The optimization component demonstrates constrained replenishment planning using Google OR-Tools.
+An example constrained optimization scenario produced:
 
-An example constrained scenario produced:
-- Solver status: OPTIMAL
-- Selected product lines: 8
-- Recommended replenishment units: 100
-- Estimated cost units: 4,912.18
-- Budget constraint: 5,000
-- Capacity constraint: 100 units
+- Solver status: OPTIMAL.
+- Selected product lines: 8.
+- Recommended replenishment units: 100.
+- Estimated cost units: 4,912.18.
+- Budget constraint: 5,000.
+- Capacity constraint: 100 units.
 
-The solver status applies to the mathematical formulation and constraints used in the experiment.
+The solver's OPTIMAL status applies to the mathematical formulation and constraints used in the experiment.
 
-### RAG Evaluation
+### 7.3 RAG Retrieval Evaluation
 
-- 10 synthetic warehouse SOP documents.
-- 30 text chunks.
-- Sentence Transformers embedding model: `all-MiniLM-L6-v2`.
+- SOP documents: 10.
+- Text chunks: 30.
+- Embedding model: `all-MiniLM-L6-v2`.
 - Embedding dimension: 384.
 - ChromaDB collection: `warehouse_sop_collection`.
-- Preliminary retrieval evaluation: expected SOP appeared in the top three results for all five manually prepared test questions.
+- Preliminary evaluation: The expected SOP appeared in the top three retrieved results for all five manually prepared test questions.
 
-This is a preliminary evaluation on a small test set, not a general performance guarantee.
+This is a preliminary evaluation based on a small test set and does not establish general retrieval accuracy.
 
-## 7. Agentic AI Workflow
+## 8. Human-in-the-Loop Decision Support
 
-The project uses LangGraph to coordinate a sequential workflow involving the following agents:
+Human involvement is incorporated into the final decision stage of the framework.
 
-1. Forecast Agent
-2. Inventory Agent
-3. Optimization Agent
-4. SOP Agent
-5. Decision Summary Agent
+The system follows this general decision cycle:
 
-The workflow combines demand forecasting, inventory risk analysis, replenishment recommendations and SOP evidence retrieval into a consolidated warehouse decision-support process.
+**Data Analysis → AI Prediction → Risk Assessment → Optimization → SOP Evidence Retrieval → Human Review → Decision**
 
-## 8. Streamlit Dashboard
+The AI components provide analytical recommendations and supporting information. The human planner examines these outputs and determines whether the recommendations are suitable for operational use.
 
-The interactive dashboard provides six major sections:
+This approach emphasizes:
 
-- Executive Overview
-- Demand Forecast
-- Inventory Risk
-- Replenishment Optimization
-- SOP Assistant
-- Human Review & Approval
+- Human accountability.
+- Recommendation transparency.
+- Reviewability of analytical outputs.
+- Procedural evidence through SOP retrieval.
+- Human validation before operational action.
 
-The dashboard demonstrates how warehouse managers can explore AI-generated insights and review recommendations before operational decisions.
+The framework is designed as a decision-support system rather than a fully autonomous purchasing system.
 
-## 9. Repository Structure
+## 9. Streamlit Dashboard
+
+The dashboard provides six major sections:
+
+1. Executive Overview
+2. Demand Forecast
+3. Inventory Risk
+4. Replenishment Optimization
+5. SOP Assistant
+6. Human Review & Approval
+
+It provides a common interface for examining warehouse indicators, forecasts, inventory risks, optimization results and SOP evidence.
+
+The Human Review and Approval module demonstrates how a warehouse planner can examine AI recommendations and record an approval, rejection or pending decision.
+
+## 10. Repository Structure
 
 ```text
 warehouse-decision-intelligence/
@@ -205,7 +300,6 @@ warehouse-decision-intelligence/
 │   ├── processed/
 │   ├── synthetic/
 │   └── sop/
-│       └── 10 warehouse SOP documents
 │
 ├── outputs/
 │   ├── hybrid_next_week_product_demand_forecast.csv
@@ -227,14 +321,14 @@ warehouse-decision-intelligence/
 └── README.md
 ```
 
-## 10. Installation and Execution
+## 11. Installation and Execution
 
 ### Prerequisites
 
 - Python 3.x
 - Git
-- Required project dependencies
-- Project datasets and supporting files
+- Project dependencies
+- Required datasets, model files, outputs and vector database
 
 ### Step 1: Clone the repository
 
@@ -252,52 +346,6 @@ Replace `YOUR_USERNAME` with your GitHub username.
 pip install -r requirements.txt
 ```
 
-### Step 3: Configure project data
+### Step 3: Configure project files
 
-Download the original datasets from the Google Drive link provided above and place them in the expected data locations.
-
-Ensure that the processed datasets, model files, output CSV files and ChromaDB database are available in their expected project directories.
-
-### Step 4: Run the Streamlit application
-
-```bash
-streamlit run app/app.py
-```
-
-The dashboard will open in a browser at the local Streamlit address.
-
-**Note:** The application expects the five output CSV files under the `outputs/` directory and the existing SOP vector database under `vector_db/warehouse_sop_db/`.
-
-## 11. Limitations and Future Enhancements
-
-### Current Limitations
-
-- Demand forecasts are planning estimates and have limited predictive accuracy.
-- Historical sales may be affected by stock availability.
-- Supplier and planning parameters include synthetic assumptions.
-- SOP documents are synthetic academic drafts and are not approved company policies.
-- RAG evaluation uses a small manually prepared question set.
-- Human review decisions are stored only within the current Streamlit session.
-- The prototype does not create or submit actual purchase orders.
-- The Streamlit application is a prototype and requires a separate hosting setup for permanent deployment.
-
-### Future Enhancements
-
-- Improve demand forecasting through additional features and model evaluation.
-- Expand RAG evaluation with a larger question-answer test set.
-- Integrate verified supplier and warehouse information.
-- Implement persistent human approval and audit logging.
-- Deploy the application using a production hosting environment.
-- Explore more advanced Agentic AI workflows.
-
-## 12. Project Significance
-
-This project demonstrates the integration of traditional Machine Learning, Generative AI, Retrieval-Augmented Generation, Agentic AI and optimization techniques in a practical warehouse decision-support application.
-
-It provides an end-to-end academic prototype covering data processing, predictive modelling, optimization, intelligent document retrieval, agent orchestration and dashboard development.
-
----
-
-**Project Domain:** Artificial Intelligence | Data Science | Supply Chain Analytics | Warehouse Management
-
-**Developed as part of:** M.Tech Data Science Capstone Project
+Download the original sales and inventory datasets from the Google Drive link provided in the
